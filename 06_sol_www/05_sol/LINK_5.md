@@ -2,8 +2,8 @@
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/edukacja/
+https://kasper6767.github.io/edukacja/%C5%9Bwiat%C5%82ow%C3%B3d.html
     
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/edukacja
+https://github.com/kasper6767/edukacja
