@@ -700,11 +700,29 @@ Badania obejmują analizę zdarzeń, testy zmian reżimu, symulacje agentowe, mo
 
 \subsection{5. Statystyczne własności rozkładów stóp zwrotu}
 
-Rozkład stóp zwrotu opisuje prawdopodobieństwo wielkości zmian cen w określonym horyzoncie. W praktyce często bada się \(r_t=\ln(P_t/P_{t-1})\), a nie poziomy \(P_t\), ponieważ zwroty są zwykle bliższe stacjonarności. Średnia i wariancja to podstawowe parametry, ale nie wystarczają do pełnego opisu. Standaryzowana skośność \(S=\mathbb E[(r-\mu)^3]/\sigma^3\) mierzy asymetrię, a kurtoza \(\kappa=\mathbb E[(r-\mu)^4]/\sigma^4\) określa względną wagę ogonów; kurtoza nadmiarowa to \(\kappa-3\), równa zeru dla rozkładu normalnego. W finansowych próbach często obserwuje się skupianie dużych wartości bezwzględnych zwrotów i ogony grubsze niż normalne, a także zależność tych cech od rynku i skali czasu.
+Rozkład stóp zwrotu opisuje prawdopodobieństwo wielkości zmian cen w określonym horyzoncie. W praktyce bada się zwykle zwrot prosty \(R_t=(P_t-P_{t-1})/P_{t-1}\) albo logarytmiczny \(r_t=\ln(P_t/P_{t-1})\). Dla małych zmian \(R_t\approx r_t\), natomiast przy dużych ruchach różnica może być istotna, szczególnie przy agregacji w czasie. Poziomów cen nie należy porównywać bezpośrednio jak stacjonarnych obserwacji, bo ceny mają wspólne trendy i mogą być niestacjonarne. Zwroty są bardziej naturalne do modelowania, lecz ich własności zależą od okresu: minutowe, dzienne i miesięczne szeregi mogą mieć inną średnią, zmienność, autokorelację i asymetrię ogonów.
 
-Przy założeniu \(r_t\sim\mathcal N(\mu,\sigma^2)\), prawdopodobieństwo zwrotu mniejszego od progu \(a\) można obliczyć jako \(\Phi((a-\mu)/\sigma)\). Jeśli rzeczywisty rozkład ma cięższe ogony, takie obliczenie może zaniżać prawdopodobieństwo skrajnych zmian. Należy więc badać histogramy i wykresy kwantyl–kwantyl, estymować empiryczne kwantyle, testować normalność oraz uwzględniać niepewność próby. Sama skośność lub kurtoza jest niestabilna przy krótkich szeregach, bo momenty wysokiego rzędu silnie reagują na pojedyncze ekstremum.
+Podstawowe opisowe wielkości to średnia \(\mu=\mathbb E[r]\), wariancja \(\sigma^2=\mathbb E[(r-\mu)^2]\), standaryzowana skośność
+\[
+S=\frac{\mathbb E[(r-\mu)^3]}{\sigma^3}
+\]
+oraz kurtoza \(\kappa=\mathbb E[(r-\mu)^4]/\sigma^4\). Skośność ujemna oznacza, że rozkład ma bardziej rozciągnięty lub cięższy lewy ogon, natomiast dodatnia dotyczy prawego ogona. Z kolei kurtoza nadmiarowa \(\kappa-3\) mierzy wagę skrajnych obserwacji względem rozkładu normalnego, dla którego wynosi ona zero. Na rynkach finansowych często obserwuje się dodatnią kurtozę nadmiarową, a więc częstsze skrajne spadki i wzrosty niż przewidywałby model Gaussa. Wskaźniki te są wrażliwe na obserwacje odstające i długość próby, więc pojedynczego ekstremum nie należy interpretować jako trwałej cechy procesu.
 
-Rozkład bezwarunkowy łączy obserwacje pochodzące z różnych poziomów zmienności. Nawet przy warunkowo normalnych innowacjach zmienność zmieniająca się w czasie może tworzyć bezwarunkowo grube ogony. Dlatego warto rozdzielać rozkład zwrotu od rozkładu innowacji po standaryzacji przez oszacowaną zmienność. Wyniki zależą też od częstotliwości, sposobu agregacji, mikrostruktury rynku i zdarzeń wyjątkowych; dzienne zwroty nie muszą mieć tych samych własności co minutowe lub miesięczne. Modele ogonów, takie jak rozkłady \(t\)-Studenta lub uogólnione rozkłady Pareto dla nadwyżek ponad próg, wymagają sprawdzenia dopasowania i analizy wrażliwości progu. Rozkład historyczny nie wyznacza dokładnie rozkładu przyszłego.
+Dla rozkładu normalnego \(r_t\sim\mathcal N(\mu,\sigma^2)\) prawdopodobieństwo wyniku mniejszego od progu \(a\) wynosi \(\Phi((a-\mu)/\sigma)\). Z takiego modelu można wyznaczyć kwantyl rozkładu i parametr Value-at-Risk: dla poziomu ufności \(1-\alpha\)
+\[
+\mathrm{VaR}_\alpha=-q_\alpha(r)
+\]
+przy przyjętej konwencji straty dodatniej. Jeśli empiryczny rozkład ma grubsze ogony, normalne przybliżenie może zaniżać prawdopodobieństwo dużej straty. W praktyce rozkład porównuje się z normalnym na histogramie i wykresie kwantyl--kwantyl, bada empiryczne kwantyle, testuje normalność i przeprowadza próbę pozaokresową. Zbyt szerokie ogony, które widać w próbie, nie są natychmiast dowodem na stałą cechę rozkładu przyszłego.
+
+Rozkład bezwarunkowy łączy obserwacje pochodzące z różnych okresów i może mieszać różne poziomy zmienności. Nawet jeśli standaryzowane innowacje są warunkowo normalne, zmienność zmieniająca się w czasie tworzy bezwarunkowo cięższe ogony. Dlatego użyteczne jest oddzielenie wielkości \(r_t\) od standaryzacji
+\[
+ z_t=\frac{r_t-\mu_t}{\sigma_t},
+\]
+prowadzonego z oszacowanym warunkowym średnim \(\mu_t\) i odchyleniem standardowym \(\sigma_t\). Jeżeli \(z_t\) pozostaje niemodelowanym, cięższy rozkład niesystematycznych szoków może być odrębnie opisany przez rozkład \(t\)-Studenta, rozkład Pareta dla nadwyżek albo metodę ekstremów. Jednak wybór progu i modelu ogona wymaga analizy wrażliwości, bo wahania zbiegu i mała liczba skrajnych obserwacji silnie wpływają na wyniki.
+
+Inną empirycznie ważną własnością jest skupianie zmienności: po dużych ruchach częstsze są następne duże ruchy, a po okresie spokojnym zmienność przez pewien czas pozostaje stosunkowo mała. Widać to w serii kwadratów i bezwzględnych wartości stóp zwrotu oraz w ich dodatniej autokorelacji. Nie oznacza to jednak stałego poziomu ryzyka ani przewidywalności kierunku: zmienność może sygnalizować skalę możliwego wyniku, a nie to, czy cena pójdzie w górę czy w dół. Możliwość asymetrycznej reakcji na dodatnie i ujemne szoki również wymaga ostrożności, ponieważ jej występowanie zależy od rynku i horyzontu.
+
+Do porównywania rozkładów należy stosować tę samą częstotliwość danych, przedział czasu, uzgodnione ceny i sposób obsługi dywidend, podziałów oraz braków danych. Wyniki dzienne nie muszą zachowywać tych samych własności co miesięczne; agregacja może osłabiać autokorelację, zmieniać histogram i przybliżać rozkład do normalnego. Mikrostruktura rynku, opóźnienia transakcji i obecność skoków cenowych mogą dodatkowo zniekształcać obserwowane momenty. Empiryczny rozkład powinien więc być traktowany jako opis konkretnej próby i konkretnego reżimu, a nie jako pewne prawo dotyczące przyszłości. Wnioski statystyczne trzeba uzupełniać analizą poza próbą, przedziałami niepewności i prostymi punktami odniesienia.
 
 \subsection{6. Modelowanie zwrotów przez AR, MA i ARMA a rozkład Gaussa}
 
